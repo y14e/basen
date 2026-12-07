@@ -62,7 +62,7 @@ function generateBaseNRandom(alphabet: string, length: number): string {
   const base = alphabet.length;
   return crypto
     .getRandomValues(new Uint8Array(length))
-    .reduce((a, b) => a + alphabet[b % base], '');
+    .reduce((a, v) => a + alphabet[v % base], '');
 }
 
 function clamp(length: number): number {
